@@ -8,7 +8,6 @@ WITH daily_weather as (
     , HUMIDITY
     , clouds
     from {{ source('demo', 'weather') }}
-    limit 10
 
 ),
 
