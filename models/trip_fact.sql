@@ -8,7 +8,9 @@ WITH BIKE AS (
     , END_STATION_ID
     , MEMBER_CSUAL AS MEMBER_CASUAL
     , TIMESTAMPDIFF( SECOND , TO_TIMESTAMP(started_at) , TO_TIMESTAMP(ENDED_AT) ) AS TRIP_DURATION_SECONDS
-    from {{ source('demo', 'bike') }}
+
+    from {{ ref('stg_bike') }}
+
     where started_at != 'started_at'
     
 )
