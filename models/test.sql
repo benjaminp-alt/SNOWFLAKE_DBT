@@ -1,2 +1,2 @@
 select *
-from {{ source('demo', 'bike') }}
+from {{ ref('stg_bike') }}
