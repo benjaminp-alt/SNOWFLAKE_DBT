@@ -1,0 +1,18 @@
+WITH BIKE AS (
+
+    select
+    RIDE_ID
+    , RIDEABLE_TYPE
+    , DATE(TO_TIMESTAMP(started_at)) AS TRIP_DATE
+    , START_STATIO_ID AS START_STATION_ID
+    , END_STATION_ID
+    , MEMBER_CSUAL AS MEMBER_CASUAL
+    , TIMESTAMPDIFF( SECOND , TO_TIMESTAMP(started_at) , TO_TIMESTAMP(ENDED_AT) ) AS TRIP_DURATION_SECONDS
+    from {{ source('demo', 'bike') }}
+    where started_at != 'started_at'
+    
+)
+
+
+select *
+from BIKE
